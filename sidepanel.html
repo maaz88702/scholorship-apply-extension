@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NWPU Application Agent</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main>
+      <h1>NWPU Application Agent</h1>
+      <p class="hint">Open the NWPU application page, then start the agent.</p>
+
+      <label for="api-key">Groq API key</label>
+      <input id="api-key" type="password" autocomplete="off" placeholder="gsk_...">
+
+      <label for="model">Agent model</label>
+      <select id="model">
+        <option value="openai/gpt-oss-20b">GPT OSS 20B</option>
+        <option value="openai/gpt-oss-120b">GPT OSS 120B</option>
+      </select>
+
+      <label for="vision-model">Document vision model</label>
+      <select id="vision-model">
+        <option value="meta-llama/llama-4-maverick-17b-128e-instruct">Llama 4 Maverick</option>
+      </select>
+
+      <label for="personal-info">Personal information</label>
+      <textarea id="personal-info" rows="12" placeholder="Paste the contents of my_info.txt here"></textarea>
+      <p class="warning">Personal information is sent to the Groq API when the agent runs.</p>
+
+      <label class="file-label" for="info-file">Load my_info.txt</label>
+      <input id="info-file" type="file" accept=".txt,text/plain">
+
+      <label class="file-label" for="docs-folder">Load docs folder</label>
+      <input id="docs-folder" type="file" webkitdirectory directory multiple>
+
+      <label class="file-label" for="pics-folder">Load pics folder</label>
+      <input id="pics-folder" type="file" webkitdirectory directory multiple>
+      <p class="hint">Select the folders containing PDFs and images. Files are matched by name.</p>
+      <div id="document-status" class="document-status">No documents loaded.</div>
+
+      <label class="checkbox-label" for="allow-submit">
+        <input id="allow-submit" type="checkbox">
+        Allow final submission
+      </label>
+      <p class="warning">Final submission is disabled by default.</p>
+
+      <div class="actions">
+        <button id="start" type="button">Start agent</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+
+      <label for="user-answer">Answer a missing-information question</label>
+      <input id="user-answer" type="text" placeholder="Enter the requested information" disabled>
+      <button id="answer" type="button" disabled>Continue with answer</button>
+
+      <section>
+        <h2>Status</h2>
+        <div id="status" role="status" aria-live="polite">Ready.</div>
+      </section>
+    </main>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

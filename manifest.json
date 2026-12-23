@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "NWPU Application Agent",
+  "version": "1.0.0",
+  "description": "A side-panel browser agent that helps fill the NWPU application form.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.groq.com/*",
+    "https://admission.nwpu.edu.cn/*"
+  ],
+  "action": {},
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
